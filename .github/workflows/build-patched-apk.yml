@@ -22,6 +22,13 @@ jobs:
         with:
           java-version: '17.x'
 
+      - name: Prepare stable debug signing key
+        env:
+          WATERFLY_DEBUG_KEYSTORE_B64: ${{ secrets.WATERFLY_DEBUG_KEYSTORE_B64 }}
+        run: |
+          test -n "$WATERFLY_DEBUG_KEYSTORE_B64"
+          printf '%s' "$WATERFLY_DEBUG_KEYSTORE_B64" | base64 --decode > android/app/debug.keystore
+
       - name: Build debug APK
         run: flutter build apk --debug
 
