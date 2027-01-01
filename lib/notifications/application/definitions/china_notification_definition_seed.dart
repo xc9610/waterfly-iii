@@ -61,8 +61,8 @@ class ChinaNotificationDefinitionSeed {
   NotificationDefinition _create(String applicationId, String name) {
     const NotificationDefinitionPresetFactory factory =
         NotificationDefinitionPresetFactory();
-    final List<RegExpDefinition> extractors =
-        factory.advancedDefaultExtractors();
+    final List<RegExpDefinition> extractors = factory
+        .advancedDefaultExtractors();
     final NotificationRule rule = factory.standardTransactionRule(
       extractors,
       includeNotificationText: true,
