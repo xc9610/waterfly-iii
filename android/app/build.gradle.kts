@@ -17,6 +17,7 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
+val fixedDebugKeystoreFile = rootProject.file("android/app/debug.keystore")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
@@ -57,6 +58,15 @@ android {
     }
 
     signingConfigs {
+        if (fixedDebugKeystoreFile.exists()) {
+            create("fixedDebug") {
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+                storeFile = fixedDebugKeystoreFile
+                storePassword = "android"
+                storeType = "PKCS12"
+            }
+        }
         if (keystorePropertiesFile.exists()) {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
@@ -69,6 +79,9 @@ android {
 
     buildTypes {
         debug {
+            if (fixedDebugKeystoreFile.exists()) {
+                signingConfig = signingConfigs.getByName("fixedDebug")
+            }
             isMinifyEnabled = false
             isShrinkResources = false
             applicationIdSuffix = ".debug"
