@@ -1,13 +1,10 @@
 import 'package:waterflyiii/notifications/application/definitions/notification_definition_preset_factory.dart';
 import 'package:waterflyiii/notifications/application/stores/notification_definition_store.dart';
-import 'package:waterflyiii/notifications/domain/actions/notification_action.dart';
-import 'package:waterflyiii/notifications/domain/actions/set_transaction_field_action.dart';
 import 'package:waterflyiii/notifications/domain/definitions/notification_definition.dart';
 import 'package:waterflyiii/notifications/domain/extractors/reg_exp_definition.dart';
 import 'package:waterflyiii/notifications/domain/notification_id.dart';
 import 'package:waterflyiii/notifications/domain/rules/notification_rule.dart';
 import 'package:waterflyiii/notifications/domain/transactions/transaction_field.dart';
-import 'package:waterflyiii/notifications/domain/value_sources/reg_exp_capture_value_source.dart';
 
 /// Installs conservative starter definitions for common Chinese payment apps.
 ///
@@ -66,30 +63,9 @@ class ChinaNotificationDefinitionSeed {
         NotificationDefinitionPresetFactory();
     final List<RegExpDefinition> extractors =
         factory.advancedDefaultExtractors();
-    final RegExpDefinition merchant =
-        RegExpDefinition.createCustomRegExpDefinition(
-      'Merchant',
-      r'(?:给|向|商户[：:]?|收款方[：:]?|消费商户[：:]?)\s*(?<merchant>[^，,。；;\n]{2,40})',
-      description:
-          'Extracts a merchant name from common Chinese payment notifications.',
-    );
-    extractors.add(merchant);
-
-    final NotificationRule standard = factory.standardTransactionRule(
+    final NotificationRule rule = factory.standardTransactionRule(
       extractors,
       includeNotificationText: true,
-    );
-    final NotificationRule rule = standard.copyWith(
-      actions: <NotificationAction>[
-        ...standard.actions.whereType<SetTransactionFieldAction>(),
-        SetTransactionFieldAction(
-          target: TransactionField.title,
-          valueSource: RegExpCaptureValueSource(
-            extractorId: merchant.id,
-            captureName: 'merchant',
-          ),
-        ),
-      ],
     );
 
     return NotificationDefinition(
