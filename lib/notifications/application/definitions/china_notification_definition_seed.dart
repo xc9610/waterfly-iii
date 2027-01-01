@@ -4,7 +4,6 @@ import 'package:waterflyiii/notifications/domain/definitions/notification_defini
 import 'package:waterflyiii/notifications/domain/extractors/reg_exp_definition.dart';
 import 'package:waterflyiii/notifications/domain/notification_id.dart';
 import 'package:waterflyiii/notifications/domain/rules/notification_rule.dart';
-import 'package:waterflyiii/notifications/domain/transactions/transaction_field.dart';
 
 /// Installs conservative starter definitions for common Chinese payment apps.
 ///
