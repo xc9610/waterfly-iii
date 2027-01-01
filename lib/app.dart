@@ -17,6 +17,7 @@ import 'package:waterflyiii/layout.dart';
 import 'package:waterflyiii/notifications/application/listeners/notification_listener.dart';
 import 'package:waterflyiii/notifications/application/listeners/notification_listener_registration_service.dart';
 import 'package:waterflyiii/notifications/application/migrations/notification_migration_review_service.dart';
+import 'package:waterflyiii/notifications/application/definitions/china_notification_definition_seed.dart';
 import 'package:waterflyiii/notifications/application/resources/firefly_currency_resolver.dart';
 import 'package:waterflyiii/notifications/application/resources/firefly_resource_label_resolver.dart';
 import 'package:waterflyiii/notifications/data/listeners/platform_notification_listener_registration_gateway.dart';
@@ -239,7 +240,9 @@ class _WaterflyAppState extends State<WaterflyApp> {
   Future<void> _initializeNotificationMigration() async {
     if (!Platform.isAndroid) return;
     try {
-      await _notificationFeatureScope.definitionStore.load();
+      await ChinaNotificationDefinitionSeed(
+        _notificationFeatureScope.definitionStore,
+      ).ensureSeeded();
       await _migrationReviewService.refresh(
         await _notificationFeatureScope.alertStore.load(),
       );
