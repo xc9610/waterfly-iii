@@ -67,7 +67,7 @@ class ChinaNotificationDefinitionSeed {
     final List<RegExpDefinition> extractors = factory.advancedDefaultExtractors();
     final RegExpDefinition merchant = RegExpDefinition.createCustomRegExpDefinition(
       'Merchant',
-      r'(?:给|向|商户[：:]?|收款方[：:]?|消费商户[：:]?)\\s*(?<merchant>[^，,。；;\\n]{2,40})',
+      r'(?:给|向|商户[：:]?|收款方[：:]?|消费商户[：:]?)\s*(?<merchant>[^，,。；;\n]{2,40})',
       description: 'Extracts a merchant name from common Chinese payment notifications.',
     );
     extractors.add(merchant);
@@ -77,7 +77,7 @@ class ChinaNotificationDefinitionSeed {
       includeNotificationText: true,
     );
     final NotificationRule rule = standard.copyWith(
-      actions: <SetTransactionFieldAction>[
+      actions: <NotificationAction>[
         ...standard.actions.whereType<SetTransactionFieldAction>(),
         SetTransactionFieldAction(
           target: TransactionField.title,
