@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.dreautall.waterflyiii">
     <application
         android:icon="@drawable/ic_launcher_debug"
-        android:label="Waterfly III 测试版" />
+        android:label="Waterfly III 测试版"
+        tools:replace="android:icon,android:label" />
 </manifest>
