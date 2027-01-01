@@ -31,10 +31,7 @@ jobs:
 
       # Check for any formatting issues in the code.
       - name: Check for any formatting issues
-        run: |
-          dart format .
-          git diff -- lib/notifications/application/definitions/china_notification_definition_seed.dart
-          exit 1
+        run: dart format --set-exit-if-changed .
 
       # Statically analyze the Dart code for any errors.
       - name: Statically analyze the Dart code
