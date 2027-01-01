@@ -1,5 +1,6 @@
 import 'package:waterflyiii/notifications/application/definitions/notification_definition_preset_factory.dart';
 import 'package:waterflyiii/notifications/application/stores/notification_definition_store.dart';
+import 'package:waterflyiii/notifications/domain/actions/notification_action.dart';
 import 'package:waterflyiii/notifications/domain/actions/set_transaction_field_action.dart';
 import 'package:waterflyiii/notifications/domain/definitions/notification_definition.dart';
 import 'package:waterflyiii/notifications/domain/extractors/reg_exp_definition.dart';
